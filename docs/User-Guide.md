@@ -628,7 +628,7 @@ part of the data, because no driver on the computer side reacts to them.
 `28` switches the handshake-line checks off.
 
 **Exchanging programs with SharpDataExchange**
-([github.com/tinue/SharpDataExchange](https://github.com/tinue/SharpDataExchange)):
+([github.com/tinue/Sharp-Data-Exchange](https://github.com/tinue/Sharp-Data-Exchange)):
 
 ```sh
 # computer → PC-1600: start LOAD "COM1:" on the calculator, then
@@ -664,7 +664,7 @@ In BASIC:
 - `OUTSTAT 0` switches the DTR/RTS lines on.
 
 The full command set is in the
-[CE-158 reference](https://github.com/tinue/SharpBasicReference/blob/main/CE-158-Reference.md).
+[CE-158 reference](https://github.com/tinue/Sharp-BASIC-Ref/blob/main/CE-158-Reference.md).
 
 Known gap: on the PC-1600, `SETDEV KI` + `INPUT` doesn't work yet.
 `RINKEY$` does.

@@ -92,7 +92,7 @@ case "$PLATFORM" in
 esac
 
 ARCHIVE="sharpdx-${PLATFORM}.${EXT}"
-URL="https://github.com/tinue/SharpDataExchange/releases/download/${TAG}/${ARCHIVE}"
+URL="https://github.com/tinue/Sharp-Data-Exchange/releases/download/${TAG}/${ARCHIVE}"
 
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT

@@ -9,7 +9,7 @@
 
 ## Context
 
-`Qt6/app/` (~10k lines) mixes GUI code with frontend-neutral logic: model switching, power cycles, pacing, preset orchestration, catalogs for memory modules, floppies and tapes, settings keys, paper geometry and key maps. A future WebAssembly GUI would have to duplicate all of it. Calc-U-59 (`~/Development/public/Calc-U-59`) solved the same problem with three layers:
+`Qt6/app/` (~10k lines) mixes GUI code with frontend-neutral logic: model switching, power cycles, pacing, preset orchestration, catalogs for memory modules, floppies and tapes, settings keys, paper geometry and key maps. A future WebAssembly GUI would have to duplicate all of it. Calc-U-59 (`~/Development/calc-u/Calc-U-59`) solved the same problem with three layers:
 
 - `Core/` is the hardware.
 - `Shared/` is C++17, standard library only, and runs without threads.
@@ -26,7 +26,7 @@ Facts the design relies on:
 - **The app is single-threaded.** Emulation runs on the GUI thread through `EmulationPacer`'s 16 ms QTimer. Sync operations block and pump `processEvents` through a yield hook. So, unlike Calc-U-59, **no `Threading::Threads` mode is needed**: Shared is single-threaded and cooperative only, and the Qt and web frontends both just call `tick(now)`.
 - **Core has no Qt includes.** The WASM blockers are:
   - `Core/Serial/PtySerialLink.cpp`: Emscripten defines `__unix__`, so its guard lets it compile.
-  - `libsharpdx`: a prebuilt arm64 `.a`. Its Rust source is `../SharpDataExchange`; with `--no-default-features` it depends only on `anyhow`.
+  - `libsharpdx`: a prebuilt arm64 `.a`. Its Rust source is `../../sharp/common/Sharp-Data-Exchange`; with `--no-default-features` it depends only on `anyhow`.
   - Blocking `runCycles` chains in `Core/Preset/PresetRunner`, the BASIC typers and `runBootToPrompt`.
 - **Core sources are listed by hand** in the root `CMakeLists.txt`, `Qt6/CMakeLists.txt`, `tools/build_*.sh` and `tools/run_tests.sh`.
 
@@ -90,7 +90,7 @@ Facts the design relies on:
 ### Phase 5: WASM compile check
 - Add `tools/build_wasm_check.sh`: `emcmake cmake -S . -B build-wasm -DCALCU_WASM_CHECK=ON` builds only `calcu_core` + `calcu_shared`, with `-std=c++17 -fexceptions`, no `-pthread`.
 - Add a tiny `tools/wasm_smoke.cpp` to the check. It runs one PC-1600 and one PC-1500 preset through `AppSession` with `node` and fake ROM/resource readers (ROMs come from `roms/` through NODERAWFS). The check then does more than compile; skip it if no ROMs are present.
-- `tools/build_sharpdx_wasm.sh` builds `../SharpDataExchange` for `wasm32-unknown-emscripten` with `--no-default-features`, giving `Core/Basic/vendor/sharpdx/libsharpdx-wasm.a`. It is committed like the other prebuilt libraries and fetched in CI.
+- `tools/build_sharpdx_wasm.sh` builds `../../sharp/common/Sharp-Data-Exchange` for `wasm32-unknown-emscripten` with `--no-default-features`, giving `Core/Basic/vendor/sharpdx/libsharpdx-wasm.a`. It is committed like the other prebuilt libraries and fetched in CI.
 - Add a `wasm-check` job to `.github/workflows/build.yml` (emsdk setup, Rust target, build, node smoke test).
 
 ### Later (not in this plan; TODO.md rows)

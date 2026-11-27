@@ -12,7 +12,7 @@
 set -e
 cd "$(dirname "$0")/.."
 REPO_ROOT=$(pwd)
-SRC=${SHARPDX_SRC:-../SharpDataExchange}
+SRC=${SHARPDX_SRC:-../../sharp/common/Sharp-Data-Exchange}
 DST="$REPO_ROOT/Core/Basic/vendor/sharpdx"
 
 if [ ! -d "$SRC" ]; then

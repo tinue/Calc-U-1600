@@ -214,8 +214,8 @@ Settled before implementation. Both assemblers and the parsers come from here. T
 | LH5801 / LH5803 | **sdaslh5801** | `SdasListing` | own `LH5801Disassembler` |
 
 **Assemblers**
-- **zasm**: a local checkout of `github.com/Megatokio/zasm`, run as `~/Development/sharp/zasm/zasm`. It's maintained (4.5.0), and the PC-1600 rom-dumper already uses it (`zasm -uwy src.asm src.lst src.bin`). The listing shows the object code next to the source, and the `-y` symbol table gives each label's `file:line`. That anchors include files for `ZasmListing`.
-- **sdasz80 / sdaslh5801**: a local checkout of `github.com/pchambre/sdcc-pc1500`, run from `~/Development/sharp/sdcc-pc1500/sdcc/bin/`. Both CPUs share one `.lst`/`.rst`/`.sym` format and therefore one parser. `sdld` writes the relocated `.rst`. Use the checkout's own `sdasz80`, not Homebrew's, so both CPUs build with the same SDAS version. The build recipe (`sdas -plosgff` → `sdld` → `makebin -p`) is the one in `examples/machine-code/memtest.asm`.
+- **zasm**: a local checkout of `github.com/Megatokio/zasm`, run as `~/Development/3rdparty/sharp/zasm/zasm`. It's maintained (4.5.0), and the PC-1600 rom-dumper already uses it (`zasm -uwy src.asm src.lst src.bin`). The listing shows the object code next to the source, and the `-y` symbol table gives each label's `file:line`. That anchors include files for `ZasmListing`.
+- **sdasz80 / sdaslh5801**: a local checkout of `github.com/pchambre/sdcc-pc1500`, run from `~/Development/3rdparty/sharp/sdcc-pc1500/sdcc/bin/`. Both CPUs share one `.lst`/`.rst`/`.sym` format and therefore one parser. `sdld` writes the relocated `.rst`. Use the checkout's own `sdasz80`, not Homebrew's, so both CPUs build with the same SDAS version. The build recipe (`sdas -plosgff` → `sdld` → `makebin -p`) is the one in `examples/machine-code/memtest.asm`.
 - **Not supported:**
   - tasm is retired.
   - lhasm (lhTools) has its own dialect and listing format.

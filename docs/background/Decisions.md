@@ -169,7 +169,7 @@ then resumes through the FA08H signature, or runs the WAKE$ command string.
   own resume logic only work through the reset.
 - `m_rtcAccum` isn't touched by any reset or power cycle: it's the
   sub-CPU's divider.
-Source: [Ref/PC-1600/PC-1600-SubCPU-LU57813P.md](https://github.com/tinue/Sharp1500-1600-Ref/blob/main/PC-1600/PC-1600-SubCPU-LU57813P.md) §4.1.
+Source: [Ref/PC-1600/PC-1600-SubCPU-LU57813P.md](https://github.com/tinue/PC-1600-Ref/blob/main/PC-1600/PC-1600-SubCPU-LU57813P.md) §4.1.
 
 ### Sub-CPU SRIRQ clears on read; INT6 is a level
 `PC1600SubCpu` keeps events as pending bits. SRIRQ (A2H) returns and clears
@@ -876,7 +876,7 @@ authentic speed for the span that matters.
   Other people's non-primary material (disassemblies, analyses, dumps) is
   credited in THIRD-PARTY-NOTICES.md's acknowledgments, not inline.
 - **The research repository is cited as `Ref/<path>`**, a path inside
-  [Sharp1500-1600-Ref](https://github.com/tinue/Sharp1500-1600-Ref). The
+  [Sharp1500-1600-Ref](https://github.com/tinue/PC-1600-Ref). The
   full link is in docs/developer/README.md; Markdown files link each
   citation.
 - **Docs and comments describe what is, not how it got there.** Fix

@@ -15,7 +15,7 @@ The DAP debugger works, but its VS Code set-up assumes one workflow: the user co
 There are four use cases, and each needs a different set-up. The numbers are the ones `docs/Debugger.md` uses:
 
 1. **Developing your own program.** You work in the program's own project and have one specific configuration for it.
-2. **A program found online.** You work in a collection folder (e.g. `~/Development/sharp/pc1600/Assembler`) on `.asm` files an agent disassembled from `.bin` files. One generic "build and debug the current file" replaces a launch configuration per program.
+2. **A program found online.** You work in a collection folder (e.g. `~/Development/sharp/PC-1600/PC-1600-Material/Assembler`) on `.asm` files an agent disassembled from `.bin` files. One generic "build and debug the current file" replaces a launch configuration per program.
 3. **Developing a ROM extension** (like the host-drive ROM). The same as 1, but the built `.bin` must be plugged into the machine at power-on, possibly replacing a bundled ROM at the same place. Its code often runs from BASIC commands or during boot, not from `CALL`.
 4. **Firmware analysis.** Reset and stop, in any folder.
 
@@ -138,7 +138,7 @@ So a single tricky program can get its own set-up from just a sibling preset. Us
   - `boot: debug`, hitting a breakpoint in a ROM's power-on code.
 - **Manual, VS Code:**
   - an empty folder shows *Reset and stop*;
-  - `~/Development/sharp/pc1600/Assembler` runs *Debug current file* and picks up a sibling preset;
+  - `~/Development/sharp/PC-1600/PC-1600-Material/Assembler` runs *Debug current file* and picks up a sibling preset;
   - *Create Debug Project…* for a program and for a bus ROM, then F5 and Build & Load;
   - the Calc-U-1600 repository works without copied files.
 - **Manual, CLion:** the P5 checklist.

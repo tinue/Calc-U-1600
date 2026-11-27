@@ -162,7 +162,7 @@ docs/developer/PC1600-Core-Limitations.md (LH5803 section).
 The loaders follow MODE and `TITLE` (docs/background/plans/Loader-Mode-Plan.md, done). Left:
 
 - **The open questions of the load/save matrix**
-  ([Ref/PC-1600/PC-1600-Load-Save-Matrix.md](https://github.com/tinue/Sharp1500-1600-Ref/blob/main/PC-1600/PC-1600-Load-Save-Matrix.md) §6), to be discussed
+  ([Ref/PC-1600/PC-1600-Load-Save-Matrix.md](https://github.com/tinue/PC-1600-Ref/blob/main/PC-1600/PC-1600-Load-Save-Matrix.md) §6), to be discussed
   (the shared tokens are settled: identical by code, §6 item 2):
   `INPUT#-1` in MODE 1 through the CE-1600P (the ROM allows it,
   the TRM doesn't); `SAVE`/`LOAD "CAS:"` in MODE 1; CE-150/CE-158
@@ -425,7 +425,7 @@ Shared-Layer-Followup-Plan.md and Web-GUI-Plan.md.
   BASIC. Then drive `PiezoSampler` from a modelled F output
   (`PC1600SubCpu`, `PC1600Memory::updateBuzzerLine()`).
 - **Sub-CPU commands still unnamed** (IOCS 0CH–0FH, 1BH, 1FH, 26H, what
-  1CH/1DH mean, the LH-5803's DCH): see [Ref/PC-1600/PC-1600-SubCPU-LU57813P.md](https://github.com/tinue/Sharp1500-1600-Ref/blob/main/PC-1600/PC-1600-SubCPU-LU57813P.md) §8.
+  1CH/1DH mean, the LH-5803's DCH): see [Ref/PC-1600/PC-1600-SubCPU-LU57813P.md](https://github.com/tinue/PC-1600-Ref/blob/main/PC-1600/PC-1600-SubCPU-LU57813P.md) §8.
   The ROM trace is done (2026-09-27): 1EH is the port-mode select
   (F12CH b0 analog input, b1 external keyboard; `ON ADIN`, `KEYSTAT`),
   16H/17H are the external keyboard, 1CH/1DH come from `SINIT`. The rest have
@@ -664,7 +664,7 @@ somewhere else doesn't count (see docs/background/plans/Code-Cleanup-Plan.md).
   1. ~~The TC8576F datasheet check~~ — done (dev-0.6.0): PSR BUSY and
      XBUSY are separate, the DSTB delay is modelled (27.7 us of the fit).
   2. ~~The sub-CPU protocol spec~~ — done in the corpus
-     ([Ref/PC-1600/PC-1600-SubCPU-LU57813P.md](https://github.com/tinue/Sharp1500-1600-Ref/blob/main/PC-1600/PC-1600-SubCPU-LU57813P.md)): the 0.5 s ISR sends A2H, A8H, A3H.
+     ([Ref/PC-1600/PC-1600-SubCPU-LU57813P.md](https://github.com/tinue/PC-1600-Ref/blob/main/PC-1600/PC-1600-SubCPU-LU57813P.md)): the 0.5 s ISR sends A2H, A8H, A3H.
   3. The residual itself. The `ON TIME$` hypothesis is ruled out by the
      ROM (see the known issue); next is timing the FOR/NEXT routine from
      RAM.

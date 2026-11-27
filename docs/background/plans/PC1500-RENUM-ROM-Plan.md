@@ -37,14 +37,14 @@ Decisions (user):
 ## Key facts the design rests on
 
 - **The algorithm comes from the PC-1600 ROM, its structure only.**
-  - The code is `K_RENUM` / `RENSCAN` / `RENNUMBER` / `RENFIX` in `~/Development/sharp/pc1600/disasm/rom/pc1600/new/PC1600-P1-B3B.asm` (45BDH–48BDH).
+  - The code is `K_RENUM` / `RENSCAN` / `RENNUMBER` / `RENFIX` in `~/Development/sharp/PC-1600/PC-1600-ROM-Dev/disasm/rom/pc1600/new/PC1600-P1-B3B.asm` (45BDH–48BDH).
   - The flow: parse and check arguments, then three passes (collect, renumber, fix references). It ends with a run-state reset (`RUNSET4`).
 - **The PC-1500 stores line references differently.**
   - The PC-1600 turns a reference into a binary `1FH hi lo` record and patches it in place.
   - The PC-1500 keeps `GOTO 100` as ASCII digits after the token: `BCMD_GOTO` $C515 evaluates an expression, and `FIND_LINE` $CC86 looks it up.
   - So a rewritten reference can change a line's length: the line's length byte changes, the rest of the program moves, and `BASPRG_END` ($7867) moves with it.
   - That's the one real algorithmic difference from the PC-1600.
-- **The keyword-module mechanism** comes from Paul Chambre's analysis (`~/Downloads/PC1500_BASIC_Keyword_Extension_Mechanism.md`). Its results were found on pc1500emu, so every point we rely on gets checked against Jeff Birt's A0x disassembly (`~/Development/sharp/Sharp_PC-1500_ROM_Disassembly/`) and against Calc-U-1600 before we cite it. Docs cite the ROM addresses, not pc1500emu. The points:
+- **The keyword-module mechanism** comes from Paul Chambre's analysis (`~/Downloads/PC1500_BASIC_Keyword_Extension_Mechanism.md`). Its results were found on pc1500emu, so every point we rely on gets checked against Jeff Birt's A0x disassembly (`~/Development/3rdparty/sharp/Sharp_PC-1500_ROM_Disassembly/`) and against Calc-U-1600 before we cite it. Docs cite the ROM addresses, not pc1500emu. The points:
   - page layout: `55H` at +0, init entry at +0AH (the boot scan `E4A8`/`E107` calls it, so it must be a real `RTN`), the A–Z index at +20H, the table at +54H;
   - the entry format: marker (low nibble = length), the name, the code (big-endian), the address;
   - the code high byte for a PV-low page is `E0|page index`, and the low byte is `80H` or more for a statement;
