@@ -1,5 +1,11 @@
 # Calc-U-1600
 
+> **This repository is archived.** Calc-U-1600 is developed in
+> [tinue/Calc-U](https://github.com/tinue/Calc-U), together with Calc-U-59.
+> Its releases from 0.9.0 on are on [that repository's releases page](https://github.com/tinue/Calc-U/releases)
+> (tags `calc-u-1600-v…`); the help and the Web version are at
+> [calc-u.org/1600/](https://calc-u.org/1600/). The releases up to 0.8.1 stay here.
+
 Calc-U-1600 is an emulator for the Sharp PC-1500, PC-1500A, and PC-1600
 pocket computers, built as a Qt6 desktop app (macOS / Linux / Windows).
 A preview of a web version runs in the browser at
